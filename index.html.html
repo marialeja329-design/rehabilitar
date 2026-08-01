@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Ejecutivo Diario · Rehabilitar · 31 jul 2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --green:#1B5E20;--green-mid:#2E7D32;--green-light:#4CAF50;--green-pale:#E8F5E9;
+    --orange:#E65100;--orange-mid:#F57C00;--orange-pale:#FFF3E0;
+    --red:#B71C1C;--red-pale:#FFEBEE;
+    --blue:#0D47A1;--blue-pale:#E3F2FD;
+    --gray-bg:#F5F6F8;--gray-card:#fff;--gray-border:#E0E0E0;
+    --text:#1C1C1E;--text-sec:#6B7280;--text-muted:#9CA3AF;
+    --radius:10px;--shadow:0 1px 4px rgba(0,0,0,0.08);
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--gray-bg);color:var(--text);font-size:14px;line-height:1.6;}
+
+  /* HEADER */
+  .header{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 55%,#E65100 100%);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+  .header-left h1{color:#fff;font-size:20px;font-weight:600;letter-spacing:0.2px;}
+  .header-left p{color:rgba(255,255,255,0.78);font-size:12px;margin-top:3px;}
+  .header-badges{display:flex;gap:10px;flex-wrap:wrap;}
+  .hbadge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:8px 16px;text-align:center;color:#fff;min-width:90px;}
+  .hbadge .lbl{font-size:10px;opacity:0.8;text-transform:uppercase;letter-spacing:0.5px;}
+  .hbadge .val{font-size:18px;font-weight:600;}
+
+  /* TABS */
+  .tabs-wrap{background:#fff;border-bottom:1px solid var(--gray-border);padding:0 1.5rem;display:flex;gap:0;overflow-x:auto;}
+  .tab-btn{padding:12px 18px;border:none;background:transparent;color:var(--text-sec);font-size:13px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit;transition:color .15s,border-color .15s;}
+  .tab-btn:hover{color:var(--green-mid);}
+  .tab-btn.active{color:var(--green-mid);border-bottom-color:var(--green-mid);font-weight:600;}
+
+  /* MAIN */
+  .main{padding:1.5rem;max-width:1100px;margin:0 auto;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* KPI GRID */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:1.5rem;}
+  .kpi{background:#fff;border-radius:var(--radius);padding:1rem 1.1rem;border:1px solid var(--gray-border);box-shadow:var(--shadow);}
+  .kpi .kpi-icon{font-size:18px;margin-bottom:6px;}
+  .kpi .kpi-lbl{font-size:11px;color:var(--text-sec);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+  .kpi .kpi-val{font-size:22px;font-weight:700;}
+  .kpi .kpi-sub{font-size:11px;color:var(--text-muted);margin-top:3px;}
+  .kpi.green .kpi-val{color:var(--green-mid);}
+  .kpi.orange .kpi-val{color:var(--orange);}
+  .kpi.blue .kpi-val{color:var(--blue);}
+  .kpi.red .kpi-val{color:var(--red);}
+
+  /* CARDS */
+  .card{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-border);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow);}
+  .section-title{font-size:13px;font-weight:600;color:#fff;background:var(--green-mid);padding:6px 12px;border-radius:6px;margin-bottom:0.75rem;display:inline-block;}
+  .section-title.orange{background:var(--orange);}
+  .section-title.red{background:var(--red);}
+  .section-title.blue{background:var(--blue);}
+
+  /* TABLES */
+  .tbl-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  thead th{background:var(--green-mid);color:#fff;padding:8px 10px;text-align:left;font-weight:600;white-space:nowrap;}
+  thead th.orange{background:var(--orange);}
+  thead th.red{background:var(--red);}
+  thead th.blue{background:var(--blue);}
+  tbody td{padding:7px 10px;border-bottom:1px solid #F0F0F0;vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#FAFAFA;}
+
+  /* BADGES */
+  .badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;}
+  .b-green{background:var(--green-pale);color:var(--green);}
+  .b-orange{background:var(--orange-pale);color:var(--orange);}
+  .b-red{background:var(--red-pale);color:var(--red);}
+  .b-blue{background:var(--blue-pale);color:var(--blue);}
+  .b-gray{background:#F3F4F6;color:#4B5563;}
+
+  /* ALERTS */
+  .alert{border-radius:8px;padding:0.85rem 1rem;margin-bottom:0.75rem;font-size:12.5px;border-left:4px solid;}
+  .alert.red{background:var(--red-pale);border-color:var(--red);color:#7F1D1D;}
+  .alert.orange{background:var(--orange-pale);border-color:var(--orange);color:#78350F;}
+  .alert.green{background:var(--green-pale);border-color:var(--green-mid);color:#14532D;}
+  .alert strong{font-size:13px;display:block;margin-bottom:4px;}
+
+  /* PROGRESS BARS */
+  .prog-wrap{margin:8px 0;}
+  .prog-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+  .prog-track{background:#F0F0F0;border-radius:4px;height:8px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:4px;background:var(--green-mid);transition:width .5s;}
+  .prog-fill.orange{background:var(--orange);}
+
+  /* CONC ROW */
+  .conc-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F0F0F0;font-size:13px;}
+  .conc-row:last-child{border:none;font-weight:700;font-size:14px;}
+
+  /* TWO COL */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr;}.hbadge{min-width:70px;}.kpi-val{font-size:18px!important;}}
+
+  /* AI CHAT */
+  .ai-section{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-border);box-shadow:var(--shadow);margin-top:1.5rem;}
+  .ai-header{padding:1rem 1.25rem;border-bottom:1px solid var(--gray-border);display:flex;align-items:center;gap:10px;}
+  .ai-header h3{font-size:14px;font-weight:600;color:var(--green-mid);}
+  .ai-header p{font-size:12px;color:var(--text-sec);}
+  .ai-messages{padding:1rem 1.25rem;min-height:80px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+  .msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5;}
+  .msg.user{background:var(--green-pale);color:var(--green);align-self:flex-end;border-bottom-right-radius:4px;}
+  .msg.ai{background:#F3F4F6;color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
+  .msg.ai.loading{color:var(--text-muted);font-style:italic;}
+  .ai-input-row{padding:0.75rem 1.25rem;border-top:1px solid var(--gray-border);display:flex;gap:8px;}
+  .ai-input-row input{flex:1;padding:9px 14px;border:1px solid var(--gray-border);border-radius:8px;font-size:13px;font-family:inherit;outline:none;}
+  .ai-input-row input:focus{border-color:var(--green-mid);}
+  .ai-input-row button{padding:9px 18px;background:var(--green-mid);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .ai-input-row button:hover{background:var(--green);}
+  .ai-input-row button:disabled{background:#9CA3AF;cursor:not-allowed;}
+  .quick-btns{padding:0 1.25rem 0.75rem;display:flex;gap:6px;flex-wrap:wrap;}
+  .qbtn{padding:5px 12px;background:var(--green-pale);color:var(--green);border:1px solid #A7D7A9;border-radius:20px;font-size:11px;cursor:pointer;font-family:inherit;}
+  .qbtn:hover{background:#C8E6C9;}
+
+  /* SHARE BAR */
+  .share-bar{background:#fff;border:1px solid var(--gray-border);border-radius:var(--radius);padding:0.75rem 1.25rem;margin-top:1rem;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-sec);}
+  .share-bar button{padding:6px 14px;background:var(--orange);color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .share-bar button:hover{background:#BF360C;}
+
+  /* FOOTER */
+  footer{text-align:center;padding:1.5rem;font-size:11px;color:var(--text-muted);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>📋 Reporte Ejecutivo Diario · Rehabilitar</h1>
+    <p>Centro de Terapias Integradas Rehabilitar S.A.S. · NIT 900431402 · 31 de julio de 2026</p>
+  </div>
+  <div class="header-badges">
+    <div class="hbadge"><div class="lbl">Citas</div><div class="val">74</div></div>
+    <div class="hbadge"><div class="lbl">Recaudo</div><div class="val">$1.165K</div></div>
+    <div class="hbadge"><div class="lbl">x Cobrar EPS</div><div class="val">$1.297K</div></div>
+    <div class="hbadge"><div class="lbl">Alertas</div><div class="val" style="color:#FFD54F;">6 ⚠</div></div>
+  </div>
+</div>
+
+<div class="tabs-wrap">
+  <button class="tab-btn active" onclick="showTab('resumen',this)">📊 Resumen financiero</button>
+  <button class="tab-btn" onclick="showTab('caja',this)">💵 Caja detallada</button>
+  <button class="tab-btn" onclick="showTab('eps',this)">🏥 Cuentas x cobrar EPS</button>
+  <button class="tab-btn" onclick="showTab('profesionales',this)">👩‍⚕️ Profesionales</button>
+  <button class="tab-btn" onclick="showTab('anticipos',this)">🪙 Anticipos y saldos</button>
+  <button class="tab-btn" onclick="showTab('alertas',this)">🔔 Auditoría</button>
+  <button class="tab-btn" onclick="showTab('asistente',this)">🤖 Asistente IA</button>
+</div>
+
+<div class="main">
+
+<!-- ===== TAB RESUMEN ===== -->
+<div id="tab-resumen" class="tab-panel active">
+  <div class="kpi-grid">
+    <div class="kpi green"><div class="kpi-lbl">Recaudo real en caja</div><div class="kpi-val">$1.165.050</div><div class="kpi-sub">Copagos + particulares + transferencias</div></div>
+    <div class="kpi orange"><div class="kpi-lbl">Por cobrar a EPS/ARL</div><div class="kpi-val">$1.297.360</div><div class="kpi-sub">Valor neto entidades aseguradoras</div></div>
+    <div class="kpi blue"><div class="kpi-lbl">Producción bruta total</div><div class="kpi-val">$2.666.010</div><div class="kpi-sub">Suma valor bruto consumos del día</div></div>
+    <div class="kpi"><div class="kpi-lbl">Pacientes atendidos</div><div class="kpi-val">74</div><div class="kpi-sub">Agenda cumplida/confirmada</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Composición del recaudo en caja · $1.165.050</div>
+    <div class="conc-row"><span>💵 Efectivo</span><span style="color:var(--green-mid);font-weight:700;">$316.900</span></div>
+    <div class="conc-row"><span>🏦 Transferencias (Davivienda + Bancolombia Rehabilitar + Bancolombia Lilian)</span><span style="color:var(--blue);font-weight:700;">$382.200</span></div>
+    <div class="conc-row"><span>💳 Tarjeta</span><span style="color:#6A1B9A;font-weight:700;">$126.900</span></div>
+    <div class="conc-row"><span>🔖 Anticipo descuento (aplicado a cita del día)</span><span style="color:var(--orange);font-weight:700;">$339.050</span></div>
+    <div class="conc-row"><span>⚠️ Crédito-deuda (Corina Gutierrez — saldo anterior)</span><span style="color:var(--red);font-weight:700;">$20.000</span></div>
+    <div class="conc-row"><span><strong>TOTAL</strong></span><span style="color:var(--green-mid);">$1.185.050*</span></div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">* Diferencia de $20K respecto al recaudo real se explica por el crédito-deuda que es un saldo anterior, no ingreso del día. Los registros SIN VALOR (ARL Sura, Colsanitas, Allianz $0 paciente) van directo a cobro EPS.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Producción por aseguradora</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Aseguradora / Tipo</th><th>Citas</th><th>Valor bruto</th><th>Copago paciente</th><th>Cobro entidad</th></tr></thead>
+      <tbody>
+        <tr><td>ARL Sura (Seguros de Vida Suramericana)</td><td>36</td><td>$822.960</td><td><span class="badge b-green">$0</span></td><td style="color:var(--orange);font-weight:700;">$822.960</td></tr>
+        <tr><td>Coomeva Medicina Prepagada 2024</td><td>19</td><td>$609.600</td><td>$385.700</td><td style="color:var(--orange);font-weight:700;">$224.800</td></tr>
+        <tr><td>Allianz Seguros de Vida</td><td>7</td><td>$367.900</td><td>$113.900</td><td style="color:var(--orange);font-weight:700;">$254.000</td></tr>
+        <tr><td>Colsanitas Medicina Prepagada</td><td>5</td><td>$172.000</td><td><span class="badge b-green">$0</span></td><td style="color:var(--orange);font-weight:700;">$172.000</td></tr>
+        <tr><td>Sura Póliza 2024</td><td>1</td><td>$46.600</td><td>$23.100</td><td style="color:var(--orange);font-weight:700;">$23.500</td></tr>
+        <tr><td>Probienestar SAS</td><td>8</td><td>$269.000</td><td>$269.000</td><td><span class="badge b-gray">$0</span></td></tr>
+        <tr><td>Particulares</td><td>13</td><td>$404.000</td><td>$404.000</td><td><span class="badge b-gray">$0</span></td></tr>
+        <tr style="font-weight:700;"><td><strong>TOTAL</strong></td><td><strong>89 consumos*</strong></td><td><strong>$2.692.060</strong></td><td><strong>$1.195.700</strong></td><td style="color:var(--orange);"><strong>$1.497.260</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">* 89 consumos vs 74 citas: varios pacientes tienen 2–3 servicios simultáneos (T. Ocupacional + Fonoaudiología + Psicología en la misma visita).</p>
+  </div>
+</div>
+
+<!-- ===== TAB CAJA ===== -->
+<div id="tab-caja" class="tab-panel">
+  <div class="kpi-grid">
+    <div class="kpi green"><div class="kpi-lbl">Total caja MediPlus</div><div class="kpi-val">$1.379.550</div><div class="kpi-sub">Reportado por el sistema</div></div>
+    <div class="kpi orange"><div class="kpi-lbl">Registros SIN VALOR</div><div class="kpi-val">37 reg.</div><div class="kpi-sub">$0 paciente — cobro directo entidad</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Anulados estado 'A'</div><div class="kpi-val">$0</div><div class="kpi-sub">Sin anulados en el día ✓</div></div>
+    <div class="kpi blue"><div class="kpi-lbl">Recibos con valor &gt;$0</div><div class="kpi-val">52 reg.</div><div class="kpi-sub">Formas de pago activas</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Detalle por forma de pago</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Forma de pago</th><th>N° transacciones</th><th>Monto</th></tr></thead>
+      <tbody>
+        <tr><td>💵 Efectivo</td><td>11</td><td style="color:var(--green-mid);font-weight:700;">$316.900</td></tr>
+        <tr><td>🏦 Transferencia a Davivienda</td><td>4</td><td style="color:var(--blue);font-weight:700;">$105.600</td></tr>
+        <tr><td>🏦 Transferencia a Bancolombia Rehabilitar</td><td>6</td><td style="color:var(--blue);font-weight:700;">$131.200</td></tr>
+        <tr><td>🏦 Transferencia a Bancolombia Lilian</td><td>1</td><td style="color:var(--blue);font-weight:700;">$9.000</td></tr>
+        <tr><td>💳 Tarjeta</td><td>6</td><td style="color:#6A1B9A;font-weight:700;">$126.900</td></tr>
+        <tr><td>🔖 Anticipo descuento</td><td>23</td><td style="color:var(--orange);font-weight:700;">$671.050</td></tr>
+        <tr><td>⚠️ Crédito-deuda</td><td>1</td><td style="color:var(--red);font-weight:700;">$20.000</td></tr>
+        <tr style="font-weight:700;"><td><strong>TOTAL</strong></td><td><strong>52</strong></td><td><strong>$1.380.650</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title orange">Casos con pagos múltiples — requieren revisión</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="orange">Paciente</th><th class="orange">ID</th><th class="orange">Servicio</th><th class="orange">Situación</th></tr></thead>
+      <tbody>
+        <tr><td>AMELIA CASTILLO VILLA</td><td>1048108042</td><td>Fisio PART R-15954</td><td><span class="badge b-orange">$36.000 transf + $2.000 anticipo = $38.000 total</span></td></tr>
+        <tr><td>DANIEL DAVID OROZCO PACHECO</td><td>1158465780</td><td>Fisio PART R-15965</td><td><span class="badge b-orange">$26.000 efect + $6.000 anticipo = $32.000 total</span></td></tr>
+        <tr><td>CORINA GUTIERREZ MUNIVE</td><td>1048090992</td><td>Fono COPG-8502 + 8504</td><td><span class="badge b-red">Dos facturas Fono + saldo anterior $20.000</span></td></tr>
+        <tr><td>ALEJO SIADO CELIN</td><td>1048100203</td><td>T.Ocup R-15956 + R-15957</td><td><span class="badge b-red">Duplicado: dos recibos $32.000 sin autorización en el 2do</span></td></tr>
+        <tr><td>SALMA AWADALA CEPEDA</td><td>1044235541</td><td>Fisio PART R-15966 + R-15967</td><td><span class="badge b-red">Dos facturas idénticas $32.000 mismo día — probable error</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB EPS ===== -->
+<div id="tab-eps" class="tab-panel">
+  <div class="kpi-grid">
+    <div class="kpi orange"><div class="kpi-lbl">Total cobro entidades</div><div class="kpi-val">$1.497.260</div><div class="kpi-sub">Servicios prestados sin pago directo</div></div>
+    <div class="kpi"><div class="kpi-lbl">ARL Sura (36 pac.)</div><div class="kpi-val">$822.960</div><div class="kpi-sub">$22.860 × 36 atenciones</div></div>
+    <div class="kpi"><div class="kpi-lbl">Colsanitas (5 pac.)</div><div class="kpi-val">$172.000</div><div class="kpi-sub">$34.400 × 5 atenciones</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Sin autorización</div><div class="kpi-val">12+</div><div class="kpi-sub">No se puede radicar sin número ⚠</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Cuentas por cobrar — valor neto por entidad</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Entidad</th><th>Tipo</th><th>Citas</th><th>Valor bruto</th><th>Cobro entidad</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>ARL Seguros de Vida Suramericana</td><td><span class="badge b-blue">ARL</span></td><td>36</td><td>$822.960</td><td style="color:var(--orange);font-weight:700;">$822.960</td><td><span class="badge b-green">Listo</span></td></tr>
+        <tr><td>Colsanitas Medicina Prepagada (con autorizacion)</td><td><span class="badge b-blue">Prepagada</span></td><td>3</td><td>$103.200</td><td style="color:var(--orange);font-weight:700;">$103.200</td><td><span class="badge b-green">Listo</span></td></tr>
+        <tr><td>Colsanitas (sin autorización en consumos)</td><td><span class="badge b-orange">Prepagada</span></td><td>2</td><td>$68.800</td><td style="color:var(--red);font-weight:700;">$68.800</td><td><span class="badge b-red">⚠ Sin autorizac.</span></td></tr>
+        <tr><td>Allianz — copago $0 (solo entidad)</td><td><span class="badge b-blue">Póliza</span></td><td>3</td><td>$122.700</td><td style="color:var(--orange);font-weight:700;">$122.700</td><td><span class="badge b-green">Listo</span></td></tr>
+        <tr><td>Sura Póliza 2024 — Eliette Saieh</td><td><span class="badge b-blue">Póliza</span></td><td>1</td><td>$46.600</td><td style="color:var(--orange);font-weight:700;">$23.500</td><td><span class="badge b-green">Listo</span></td></tr>
+        <tr><td>Coomeva — parte entidad (copago cobrado)</td><td><span class="badge b-green">Mixto</span></td><td>19</td><td>$609.600</td><td style="color:var(--orange);font-weight:700;">$224.800</td><td><span class="badge b-orange">Verificar autorizac.</span></td></tr>
+        <tr><td>Allianz — parte entidad (copago cobrado)</td><td><span class="badge b-green">Mixto</span></td><td>4</td><td>$245.200</td><td style="color:var(--orange);font-weight:700;">$213.600</td><td><span class="badge b-orange">Verificar autorizac.</span></td></tr>
+        <tr style="font-weight:700;"><td><strong>TOTAL</strong></td><td>—</td><td><strong>68*</strong></td><td>—</td><td style="color:var(--orange);"><strong>$1.579.560</strong></td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">⚠ Sin número de autorización no es posible radicar la cuenta a la entidad. Gestionar con urgencia ante Coomeva, Allianz y Colsanitas los números faltantes.</p>
+  </div>
+</div>
+
+<!-- ===== TAB PROFESIONALES ===== -->
+<div id="tab-profesionales" class="tab-panel">
+  <div class="card">
+    <div class="section-title">Producción bruta por profesional · 31 jul 2026</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Profesional</th><th>Especialidad</th><th>Pac.</th><th>Cons.</th><th>Valor bruto</th><th>Copago cobrado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MILENA ISABELL BARRAZA MERCADO</strong></td><td><span class="badge b-green">Fisioterapia</span></td><td>17</td><td>17</td><td style="font-weight:700;">$411.220</td><td>$0</td></tr>
+        <tr><td><strong>YAJAIRA JUDTH TORRENEGRA VIZCAINO</strong></td><td><span class="badge b-blue">T. Ocupacional</span></td><td>20</td><td>22</td><td style="font-weight:700;">$657.160</td><td>$218.200</td></tr>
+        <tr><td><strong>PIEDAD MILAGROS BARBUDO AGUAS</strong></td><td><span class="badge b-green">Fisioterapia</span></td><td>15</td><td>15</td><td style="font-weight:700;">$510.300</td><td>$225.200</td></tr>
+        <tr><td><strong>VILENYS BERTEL ACUÑA</strong></td><td><span class="badge b-green">Fisioterapia</span></td><td>9</td><td>11</td><td style="font-weight:700;">$318.500</td><td>$163.600</td></tr>
+        <tr><td><strong>LILIAN ROCIO ARRAZOLA BURBANO</strong></td><td><span class="badge b-green">Fisioterapia</span></td><td>5</td><td>5</td><td style="font-weight:700;">$184.400</td><td>$23.100</td></tr>
+        <tr><td><strong>ANDREA CAROLINA VELNDIA BERTHEL</strong></td><td><span class="badge b-orange">Fonoaudiología</span></td><td>8</td><td>10</td><td style="font-weight:700;">$339.800</td><td>$168.900</td></tr>
+        <tr><td><strong>ELIANA ESTHER CASTRO MUÑOZ</strong></td><td><span class="badge b-blue">Psicología</span></td><td>5</td><td>5</td><td style="font-weight:700;">$259.600</td><td>$207.350</td></tr>
+        <tr><td><strong>GINA SOFIA SIERRA VILLAMIL</strong></td><td><span class="badge b-blue">Psicología</span></td><td>3</td><td>3</td><td style="font-weight:700;">$132.000</td><td>$125.300</td></tr>
+        <tr style="font-weight:700;background:#E8F5E9;"><td><strong>TOTAL</strong></td><td>—</td><td><strong>82</strong></td><td><strong>88</strong></td><td style="color:var(--green-mid);"><strong>$2.812.980</strong></td><td><strong>$1.131.650</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">* Varios consumos tienen profesional vacío en MediPlus — afectan el cálculo de honorarios. Ver pestaña Auditoría.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="section-title">Ranking — volumen de atención</div>
+      <div class="prog-wrap"><div class="prog-label"><span>Yajaira Torrenegra</span><span style="font-weight:700;">22</span></div><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Milena Barraza</span><span style="font-weight:700;">17</span></div><div class="prog-track"><div class="prog-fill" style="width:77%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Piedad Barbudo</span><span style="font-weight:700;">15</span></div><div class="prog-track"><div class="prog-fill" style="width:68%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Vilenys Bertel</span><span style="font-weight:700;">11</span></div><div class="prog-track"><div class="prog-fill" style="width:50%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Andrea Velndia</span><span style="font-weight:700;">10</span></div><div class="prog-track"><div class="prog-fill orange" style="width:45%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Eliana Castro</span><span style="font-weight:700;">5</span></div><div class="prog-track"><div class="prog-fill" style="width:23%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Lilian Arrazola</span><span style="font-weight:700;">5</span></div><div class="prog-track"><div class="prog-fill" style="width:23%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Gina Sierra</span><span style="font-weight:700;">3</span></div><div class="prog-track"><div class="prog-fill" style="width:14%"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="section-title">Ranking — valor bruto generado</div>
+      <div class="prog-wrap"><div class="prog-label"><span>Yajaira Torrenegra</span><span style="font-weight:700;color:var(--green-mid);">$657K</span></div><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Piedad Barbudo</span><span style="font-weight:700;color:var(--green-mid);">$510K</span></div><div class="prog-track"><div class="prog-fill" style="width:77%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Milena Barraza</span><span style="font-weight:700;color:var(--green-mid);">$411K</span></div><div class="prog-track"><div class="prog-fill" style="width:62%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Andrea Velndia</span><span style="font-weight:700;color:var(--orange);">$340K</span></div><div class="prog-track"><div class="prog-fill orange" style="width:52%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Vilenys Bertel</span><span style="font-weight:700;color:var(--green-mid);">$319K</span></div><div class="prog-track"><div class="prog-fill" style="width:48%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Eliana Castro</span><span style="font-weight:700;color:var(--green-mid);">$260K</span></div><div class="prog-track"><div class="prog-fill" style="width:39%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Lilian Arrazola</span><span style="font-weight:700;color:var(--green-mid);">$184K</span></div><div class="prog-track"><div class="prog-fill" style="width:28%"></div></div></div>
+      <div class="prog-wrap"><div class="prog-label"><span>Gina Sierra</span><span style="font-weight:700;color:var(--green-mid);">$132K</span></div><div class="prog-track"><div class="prog-fill" style="width:20%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB ANTICIPOS ===== -->
+<div id="tab-anticipos" class="tab-panel">
+  <div class="kpi-grid">
+    <div class="kpi orange"><div class="kpi-lbl">Total anticipos del día</div><div class="kpi-val">$671.050</div><div class="kpi-sub">Aplicados como forma de pago</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Saldos anteriores</div><div class="kpi-val">$20.000</div><div class="kpi-sub">Crédito-deuda Corina Gutierrez</div></div>
+    <div class="kpi"><div class="kpi-lbl">Anticipos con duplicado</div><div class="kpi-val">3 casos</div><div class="kpi-sub">Requieren verificación urgente</div></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title orange">Anticipos aplicados a citas del día</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="orange">Recibo</th><th class="orange">Paciente</th><th class="orange">Profesional</th><th class="orange">Monto</th><th class="orange">Ref. interna</th><th class="orange">Estado</th></tr></thead>
+      <tbody>
+        <tr><td>R-15951</td><td>Carmen Alicia Valencia de Chaljud</td><td>Piedad Barbudo</td><td>$25.000</td><td>93111</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15952</td><td>Maria Rosa Aponte Pelaez</td><td>Piedad Barbudo</td><td>$32.000</td><td>93144</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>COPL-1435</td><td>Eliette Saieh Barragan</td><td>Lilian Arrazola</td><td>$23.100</td><td>93161</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15954 (2do cargo)</td><td>Amelia Castillo Villa</td><td>Vilenys Bertel</td><td>$2.000</td><td>93349</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15955</td><td>Javier Meza Diazgranados</td><td>Vilenys Bertel</td><td>$25.000</td><td>93056</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>COPG-8501</td><td>Vera Judith Penso Barrera</td><td>Piedad Barbudo</td><td>$20.300</td><td>93438</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15956</td><td>Alejo Siado Celin (T. Ocupacional)</td><td>Andrea Velndia</td><td>$32.000</td><td>92867</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr style="background:#FFF3E0;"><td>R-15957</td><td>Alejo Siado Celin (duplicado)</td><td>Sin asignar</td><td>$32.000</td><td>92867</td><td><span class="badge b-red">⚠ Duplicado</span></td></tr>
+        <tr><td>R-15959</td><td>Omaira del Socorro Martinez</td><td>Piedad Barbudo</td><td>$25.000</td><td>93118</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15960</td><td>Rina Patricia Perez Merchan</td><td>Piedad Barbudo</td><td>$32.000</td><td>93412</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15961</td><td>Henry John Ahlbrecht Echeverri</td><td>Yajaira Torrenegra</td><td>$32.000</td><td>93192</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15964</td><td>Maria Belen Martinez Viloria</td><td>Vilenys Bertel</td><td>$32.000</td><td>92292</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15965 (anticipo)</td><td>Daniel David Orozco Pacheco</td><td>Vilenys Bertel</td><td>$6.000</td><td>93362</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>R-15966</td><td>Salma Awadala Cepeda</td><td>Vilenys Bertel</td><td>$32.000</td><td>93173</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr style="background:#FFF3E0;"><td>R-15967</td><td>Salma Awadala Cepeda (duplicado)</td><td>Vilenys Bertel</td><td>$32.000</td><td>93173</td><td><span class="badge b-red">⚠ Duplicado</span></td></tr>
+        <tr><td>R-15968</td><td>Malek Ali Esquivel Eljaik</td><td>Andrea Velndia</td><td>$25.000</td><td>91872</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+        <tr><td>COPG-8521</td><td>Dilia Carrillo Pallares (Psicología)</td><td>Eliana Castro</td><td>$42.450</td><td>93222</td><td><span class="badge b-orange">Anticipo</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title red">Saldos anteriores — crédito-deuda</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="red">Recibo</th><th class="red">Paciente</th><th class="red">Entidad</th><th class="red">Monto</th><th class="red">Detalle</th></tr></thead>
+      <tbody>
+        <tr><td>COPG-8502</td><td>Corina Gutierrez Munive</td><td>Allianz</td><td style="color:var(--red);font-weight:700;">$20.000</td><td>Cobro Fonoaudiología como CREDITO-DEUDA (saldo deuda anterior). Se generó también COPG-8504 $20.000 mismo servicio — verificar si son dos cobros distintos o un error de duplicación.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB ALERTAS ===== -->
+<div id="tab-alertas" class="tab-panel">
+  <div class="alert red">
+    <strong>🔴 ALERTA 1 — Profesional sin asignar en 15+ consumos</strong>
+    15 registros de consumos tienen MÉDICO vacío en MediPlus. Afectan servicios de Fonoaudiología (Andrea Velndia), Psicología (Eliana Castro, Gina Sierra), Fisioterapia (Vilenys Bertel) y T. Ocupacional. <strong>Impacto directo: liquidación de honorarios incorrecta.</strong> Corregir en MediPlus antes del cierre de nómina.
+  </div>
+  <div class="alert red">
+    <strong>🔴 ALERTA 2 — Duplicado: ALEJO SIADO CELIN</strong>
+    R-15956 (Andrea Velndia, T. Ocup., $32.000, PART2653) y R-15957 (sin profesional, $32.000, sin autorización). La agenda registra una cita T. Ocup. de Yajaira Torrenegra y una de Fono de Andrea. Confirmar si R-15957 es servicio independiente o error de duplicación antes de radicación.
+  </div>
+  <div class="alert red">
+    <strong>🔴 ALERTA 3 — Duplicado: SALMA AWADALA CEPEDA</strong>
+    R-15966 y R-15967 son dos facturas idénticas ($32.000 anticipo, Vilenys Bertel, Fisioterapia PART, ref. interna 93173 igual, mismo horario). La agenda registra solo UNA cita (PART2708). Una de las dos facturas debe anularse inmediatamente.
+  </div>
+  <div class="alert orange">
+    <strong>🟡 ALERTA 4 — Doble cobro Fonoaudiología: CORINA GUTIERREZ MUNIVE</strong>
+    COPG-8502 ($20.000 crédito-deuda) y COPG-8504 ($20.000 efectivo) para el mismo paciente, mismo servicio (Fono Allianz, sin autorización). La agenda solo registra una cita de Fono (NORQ3638). Determinar si el cobro crédito-deuda es saldo anterior o cobro doble de la misma cita.
+  </div>
+  <div class="alert orange">
+    <strong>🟡 ALERTA 5 — Autorizaciones vacías en 12+ registros</strong>
+    Sin número de autorización no se puede radicar factura a la entidad. Afectados: Colsanitas (RCL-A-2179, RCL-A-2180), Coomeva (COPG-8506, 8507, 8509, 8510, 8511, 8513, 8517, 8518), Allianz Fono (COPG-8502, 8504, 8514). Gestionar con urgencia ante cada entidad.
+  </div>
+  <div class="alert orange">
+    <strong>🟡 ALERTA 6 — Transferencia a "Bancolombia Lilian" (cuenta personal)</strong>
+    COPG-8515 (Elian Sarmiento, $9.000) fue transferida a cuenta personal "Bancolombia Lilian", no a cuenta corporativa Rehabilitar. Verificar si es cuenta autorizada o debe reintegrarse al recaudo corporativo.
+  </div>
+  <div class="alert green">
+    <strong>✅ CONFIRMADO — Sin registros anulados estado 'A'</strong>
+    Todos los registros en caja tienen estado 'F' (Finalizado). No hay anulaciones que excluir. Reporte MediPlus correcto para este período.
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <div class="section-title">Conciliación cruzada Agenda × Caja × Consumos</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Reporte</th><th>Registros</th><th>Observación</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Agenda Diaria (CUMPLIDA)</td><td>74 citas</td><td>Incluye citas agendadas en días anteriores y atendidas hoy</td><td><span class="badge b-green">✓ OK</span></td></tr>
+        <tr><td>Caja Detallada (todos los estados)</td><td>89 transacciones</td><td>52 con valor, 37 sin valor ($0 ARL/prepagada)</td><td><span class="badge b-green">✓ OK</span></td></tr>
+        <tr><td>Consumos Detallados</td><td>89 líneas</td><td>Coincide 1:1 con registros de caja — buena señal</td><td><span class="badge b-green">✓ OK</span></td></tr>
+        <tr><td>Citas sin autorización radicable</td><td>12+ registros</td><td>Coomeva + Allianz Fono + Colsanitas sin número</td><td><span class="badge b-orange">⚠ Verificar</span></td></tr>
+        <tr><td>Duplicados potenciales</td><td>3 casos</td><td>Alejo Siado, Salma Awadala, Corina Gutierrez</td><td><span class="badge b-red">⚠ Revisar</span></td></tr>
+        <tr><td>Profesionales sin asignar en consumos</td><td>15+ consumos</td><td>Impacta liquidación de honorarios</td><td><span class="badge b-red">⚠ Corregir</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB ASISTENTE IA ===== -->
+<div id="tab-asistente" class="tab-panel">
+  <div class="ai-section">
+    <div class="ai-header">
+      <div>
+        <h3>🤖 Asistente contable — IPS Rehabilitar</h3>
+        <p>Pregunta sobre los datos del reporte. Powered by Claude (Anthropic)</p>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg ai">Hola, soy tu asistente contable especializado en este reporte del 31 de julio de 2026. Puedes preguntarme sobre recaudos, conciliaciones, alertas, rendimiento de profesionales o cualquier dato del día. ¿En qué te ayudo?</div>
+    </div>
+    <div class="quick-btns">
+      <button class="qbtn" onclick="sendQuick('¿Cuáles son las alertas más críticas del día?')">Alertas críticas</button>
+      <button class="qbtn" onclick="sendQuick('¿Cuánto recaudó en total la IPS hoy?')">Resumen recaudo</button>
+      <button class="qbtn" onclick="sendQuick('¿Qué profesional generó más valor bruto?')">Mejor profesional</button>
+      <button class="qbtn" onclick="sendQuick('¿Qué pasos debo seguir para subsanar las autorizaciones faltantes?')">Autorizaciones</button>
+      <button class="qbtn" onclick="sendQuick('Explica el caso del duplicado de Salma Awadala')">Duplicado Salma</button>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="Escribe tu pregunta sobre el reporte..." onkeydown="if(event.key==='Enter')sendMsg()">
+      <button id="sendBtn" onclick="sendMsg()">Enviar</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="share-bar" style="max-width:1100px;margin:0 auto 1rem;">
+  <span>📎 Comparte este reporte:</span>
+  <button onclick="copyLink()">Copiar enlace</button>
+  <button onclick="window.print()" style="background:var(--green-mid);">🖨️ Imprimir / PDF</button>
+  <span id="copyMsg" style="color:var(--green-mid);display:none;font-weight:600;">¡Enlace copiado!</span>
+</div>
+
+<footer>Generado automáticamente · Rehabilitar S.A.S. · NIT 900431402 · Datos procesados con Claude AI (Anthropic) · 31 jul 2026 21:01 h</footer>
+
+<script>
+const CONTEXT = `Eres un asistente contable y de auditoría experto en IPS colombianas. 
+Estás analizando el reporte ejecutivo diario del 31 de julio de 2026 de la IPS Rehabilitar (Centro de Terapias Integradas Rehabilitar S.A.S., NIT 900431402), con los siguientes datos clave:
+
+CIFRAS PRINCIPALES:
+- Recaudo real en caja: $1.165.050 (efectivo $316.900 + transferencias $382.200 + tarjeta $126.900 + anticipos aplicados $339.050)
+- Por cobrar a EPS/ARL: aprox. $1.297.360 a $1.497.260
+- Producción bruta total: $2.666.010 en 89 servicios para 74 citas
+- Pacientes atendidos: 74 citas (agenda cumplida)
+
+ASEGURADORAS DEL DÍA:
+- ARL Sura (36 pac): $822.960 — copago $0, cobro total a entidad
+- Coomeva Prepagada (19 pac): $609.600 — copago $385.700, entidad $224.800
+- Allianz (7 pac): $367.900 — copago parcial, entidad ~$254.000
+- Colsanitas (5 pac): $172.000 — copago $0, cobro total
+- Sura Póliza (1 pac): $46.600 — copago $23.100, entidad $23.500
+- Probienestar SAS (8 pac): $269.000 — pago 100% paciente
+- Particulares (13 pac): $404.000 — pago 100% paciente
+
+PROFESIONALES (valor bruto generado):
+1. Yajaira Torrenegra Vizcaino (T. Ocupacional): $657.160, 22 consumos
+2. Piedad Barbudo Aguas (Fisioterapia): $510.300, 15 consumos
+3. Milena Barraza Mercado (Fisioterapia): $411.220, 17 consumos
+4. Andrea Velndia Berthel (Fonoaudiología): $339.800, 10 consumos
+5. Vilenys Bertel Acuña (Fisioterapia): $318.500, 11 consumos
+6. Eliana Castro Muñoz (Psicología): $259.600, 5 consumos
+7. Lilian Arrazola Burbano (Fisioterapia): $184.400, 5 consumos
+8. Gina Sierra Villamil (Psicología): $132.000, 3 consumos
+
+ALERTAS ACTIVAS:
+1. 15+ consumos sin profesional asignado en MediPlus — impacta liquidación de honorarios
+2. Duplicado ALEJO SIADO CELIN: R-15956 y R-15957 ambos $32.000 — posible error de registro
+3. Duplicado SALMA AWADALA CEPEDA: R-15966 y R-15967 idénticos $32.000 — una debe anularse
+4. Doble cobro CORINA GUTIERREZ: COPG-8502 (crédito-deuda) + COPG-8504 (efectivo) mismo servicio Fono Allianz
+5. 12+ registros sin número de autorización (Coomeva, Allianz Fono, Colsanitas) — no se puede radicar sin este dato
+6. Transferencia a "Bancolombia Lilian" (cuenta personal) en COPG-8515 $9.000 — verificar si es cuenta autorizada
+7. Sin registros anulados estado 'A' — confirmado OK
+
+ANTICIPOS Y SALDOS:
+- Total anticipos aplicados: $671.050 en 17 registros (varios son pagos de citas previas o diferidos)
+- Saldos anteriores (crédito-deuda): $20.000 — Corina Gutierrez, Fonoaudiología Allianz
+
+Responde siempre en español, de manera concisa, profesional y práctica. Cuando sea relevante, cita los números exactos del reporte. Si te preguntan algo que no está en los datos, dilo claramente.`;
+
+let history = [];
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+function addMsg(text, role) {
+  const div = document.getElementById('aiMessages');
+  const msg = document.createElement('div');
+  msg.className = 'msg ' + role;
+  msg.textContent = text;
+  div.appendChild(msg);
+  div.scrollTop = div.scrollHeight;
+  return msg;
+}
+
+async function sendMsg() {
+  const input = document.getElementById('aiInput');
+  const btn = document.getElementById('sendBtn');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMsg(text, 'user');
+  history.push({role:'user', content: text});
+  btn.disabled = true;
+  const loadMsg = addMsg('Analizando los datos del reporte...', 'ai loading');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system: CONTEXT,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const reply = data.content && data.content[0] ? data.content[0].text : 'Lo siento, no pude obtener respuesta.';
+    loadMsg.remove();
+    addMsg(reply, 'ai');
+    history.push({role:'assistant', content: reply});
+  } catch(e) {
+    loadMsg.textContent = 'Error de conexión. Verifica tu conexión a internet.';
+    loadMsg.classList.remove('loading');
+  }
+  btn.disabled = false;
+}
+
+function sendQuick(text) {
+  document.getElementById('aiInput').value = text;
+  sendMsg();
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    const msg = document.getElementById('copyMsg');
+    msg.style.display='inline';
+    setTimeout(()=>msg.style.display='none', 2500);
+  });
+}
+</script>
+</body>
+</html>
